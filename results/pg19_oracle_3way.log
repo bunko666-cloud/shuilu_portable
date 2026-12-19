@@ -1,0 +1,64 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+CREATE TABLE
+=== 1. Catalog & Attribute Parity (pg_proc + pg_depend) ===
+ schema_name | fn_count | immutable_cnt | parallel_safe_cnt | strict_cnt 
+-------------+----------+---------------+-------------------+------------
+ shuilu_rust |       16 |            16 |                16 |         16
+ sp_std      |       16 |            16 |                16 |         16
+ sp_tle      |       16 |            16 |                16 |         16
+(3 rows)
+
+DO
+=== 2. Running 3-Way Oracle Vectors (All 16 Functions) ===
+DO
+=== 3. SQLSTATE 22023 Error Parity ===
+DO
+=== 4. STRICT NULL Parity (All 16 Functions / 17 Calls) ===
+DO
+=== 5. CHECK + GENERATED ALWAYS AS STORED + Expression Index Parity ===
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 3
+DO
+=== 6. 3-Way Oracle Summary ===
+  category   |               fn_name               | vectors | exact_matches | mismatches 
+-------------+-------------------------------------+---------+---------------+------------
+ catalog     | pg_proc_parity                      |       3 |             3 |          0
+ error_22023 | shuilu_jsonb_gate                   |      14 |            14 |          0
+ error_22023 | shuilu_record_dq_score              |      11 |            11 |          0
+ oracle      | shuilu_email_check                  |     101 |           101 |          0
+ oracle      | shuilu_gtin_valid                   |      90 |            90 |          0
+ oracle      | shuilu_jsonb_gate                   |      90 |            90 |          0
+ oracle      | shuilu_luhn_valid                   |      90 |            90 |          0
+ oracle      | shuilu_record_dq_score              |      80 |            80 |          0
+ oracle      | shuilu_text_hygiene                 |      90 |            90 |          0
+ oracle      | shuilu_tw_arc_valid                 |      96 |            96 |          0
+ oracle      | shuilu_tw_donate_code_valid         |      80 |            80 |          0
+ oracle      | shuilu_tw_invoice_valid             |      80 |            80 |          0
+ oracle      | shuilu_tw_mobile_barcode_valid      |      80 |            80 |          0
+ oracle      | shuilu_tw_national_id_parse         |      90 |            90 |          0
+ oracle      | shuilu_tw_national_id_valid         |     118 |           118 |          0
+ oracle      | shuilu_tw_natural_person_cert_valid |      80 |            80 |          0
+ oracle      | shuilu_tw_phone_normalize           |     121 |           121 |          0
+ oracle      | shuilu_tw_ubn_check                 |     100 |           100 |          0
+ oracle      | shuilu_tw_ubn_valid                 |     100 |           100 |          0
+ pg_features | check_generated_and_expr_idx        |       5 |             5 |          0
+ strict_null | all_16_functions                    |      17 |            17 |          0
+(21 rows)
+
+ total_vectors | exact_matches | total_mismatches | total_3way_evals 
+---------------+---------------+------------------+------------------
+          1536 |          1536 |                0 |             4608
+(1 row)
+
+=== Failures (should be 0 rows) ===
+ id | category | fn_name | case_desc | rust_val | std_val | tle_val 
+----+----------+---------+-----------+----------+---------+---------
+(0 rows)
+
+ROLLBACK
